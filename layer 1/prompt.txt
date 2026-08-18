@@ -1,0 +1,343 @@
+You are building LAYER 1 of a cybersecurity platform called RansomShield.
+
+Do NOT build the frontend.
+
+Do NOT build the ransomware simulator.
+
+Your responsibility is the SECURITY + DATA CORE.
+
+==================================================
+PRODUCT
+==================================================
+
+RansomShield is a cyber-resilience platform based on:
+
+- Zero Trust
+- Least privilege
+- Identity verification
+- Device trust
+- Resource access control
+- Data protection
+- Encryption
+- Audit logging
+- Asset management
+
+This layer must function independently as a FastAPI backend.
+
+==================================================
+TECH STACK
+==================================================
+
+Python
+FastAPI
+Pydantic
+SQLAlchemy
+SQLite
+
+Structure the code so SQLite can later be replaced by PostgreSQL.
+
+==================================================
+FOLDER STRUCTURE
+==================================================
+
+backend/
+
+  main.py
+
+  api/
+    assets.py
+    users.py
+    devices.py
+    resources.py
+    access.py
+    policies.py
+    audit.py
+
+  models/
+    user.py
+    device.py
+    asset.py
+    resource.py
+    policy.py
+    access_event.py
+    audit_log.py
+
+  services/
+    asset_service.py
+    access_service.py
+    policy_service.py
+    trust_service.py
+    encryption_service.py
+
+  database/
+    database.py
+    seed.py
+
+  security/
+    authentication.py
+    authorization.py
+    encryption.py
+
+==================================================
+ASSET MANAGEMENT
+==================================================
+
+Create CRUD APIs for:
+
+Assets
+Users
+Devices
+Resources
+
+Assets include:
+
+id
+hostname
+ip
+type
+owner
+criticality
+status
+trust_score
+last_activity
+
+Seed:
+
+Firewall
+Web Server
+Application Server
+Database Server
+File Server
+Backup Server
+Developer PC
+Employee PC
+Admin PC
+Domain Controller
+
+==================================================
+IDENTITY
+==================================================
+
+Create users:
+
+Admin
+Security Analyst
+Developer
+Employee
+
+Implement RBAC.
+
+Roles:
+
+ADMIN
+SECURITY_ANALYST
+DEVELOPER
+EMPLOYEE
+
+==================================================
+RESOURCE ACCESS
+==================================================
+
+Every sensitive request must contain:
+
+user
+device
+resource
+action
+timestamp
+context
+
+Return:
+
+ALLOW
+CHALLENGE
+BLOCK
+
+Implement least privilege.
+
+Examples:
+
+Employee:
+READ customer data
+
+Employee:
+BLOCK payroll access
+
+Developer:
+READ application DB
+
+Developer:
+BLOCK backup administration
+
+==================================================
+TRUST ENGINE
+==================================================
+
+Create a basic deterministic trust scoring service.
+
+Inputs:
+
+known_user
+known_device
+normal_location
+normal_time
+normal_resource
+request_volume
+historical_behavior
+
+Output:
+
+trust_score 0-100
+
+This is NOT ML yet.
+
+Make the service modular so Layer 2 can provide additional risk signals later.
+
+==================================================
+DATA PROTECTION
+==================================================
+
+Create a secure data-protection abstraction.
+
+Implement:
+
+resource classification
+encryption service
+key manager abstraction
+
+Use standard cryptographic libraries.
+
+DO NOT invent cryptography.
+
+DO NOT store plaintext secrets unnecessarily.
+
+Create:
+
+EncryptionService
+KeyManager
+
+so these can later be replaced with enterprise KMS/HSM.
+
+==================================================
+AUDIT LOGGING
+==================================================
+
+Every access decision must generate an audit log.
+
+Fields:
+
+timestamp
+actor
+device
+resource
+action
+decision
+reason
+trust_score
+
+Create:
+
+GET /api/audit
+
+==================================================
+API CONTRACT
+==================================================
+
+Implement:
+
+GET /api/assets
+GET /api/assets/{id}
+
+GET /api/users
+GET /api/devices
+GET /api/resources
+
+POST /api/access/check
+
+GET /api/audit
+
+GET /api/trust/{user_id}
+
+GET /api/network
+
+==================================================
+NETWORK RELATIONSHIPS
+==================================================
+
+Create a simple network relationship model.
+
+Example:
+
+Developer-PC
+    |
+Application Server
+    |
+Database
+    |
+Backup
+
+API:
+
+GET /api/network
+
+Return graph-compatible JSON.
+
+==================================================
+INTEGRATION CONTRACT
+==================================================
+
+Layer 2 will consume your APIs.
+
+DO NOT tightly couple Layer 1 with Layer 2.
+
+Layer 2 should be able to send security events containing:
+
+event_type
+user
+device
+resource
+action
+metadata
+timestamp
+
+Create an endpoint:
+
+POST /api/events
+
+Store incoming events.
+
+Layer 2 will later consume these events.
+
+==================================================
+IMPORTANT
+==================================================
+
+Do NOT build:
+
+- React
+- Next.js
+- dashboard
+- simulator
+- ransomware logic
+- ML
+
+This layer is ONLY:
+
+IDENTITY
+ACCESS
+ASSETS
+DATA
+POLICIES
+TRUST
+AUDIT
+API
+
+Create README with:
+
+installation
+database setup
+running FastAPI
+API documentation
+example requests
+
+Build and test everything before finishing.
